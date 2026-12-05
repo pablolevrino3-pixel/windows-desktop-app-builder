@@ -2,6 +2,8 @@
 
 > A skill for Claude Code, Codex, Cursor and OpenCode that teaches your agent to build, test, package and ship Windows desktop apps with Python.
 
+[Leer en español](README.es.md)
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-00c2a8.svg)
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4.svg)
 ![Agent Skills](https://img.shields.io/badge/Agent-Skills-8b5cf6.svg)
@@ -22,6 +24,10 @@ This skill encodes the last mile: Nuitka flags, Inno Setup traps, UAC and error 
 - Adds Qt translations and a language selector.
 - Sets up GitHub Actions and a release checklist.
 - Warns about SmartScreen, UAC/740, antivirus and clean-VM testing.
+
+## Who it's for
+
+Python developers using Claude Code, Codex, Cursor or OpenCode who need to ship a Windows app, not just prototype one. You already know Python and Qt; this skill covers the last mile: tests, packaging, installer, translations and release.
 
 ## Install
 
@@ -96,6 +102,18 @@ windows-desktop-app-builder/
     └── verify_release.py
 ```
 
+## Learn more
+
+- [SKILL.md](SKILL.md) — the instructions your agent reads.
+- [references/project-structure.md](references/project-structure.md) — the `core/` and `ui/` split.
+- [references/packaging-nuitka.md](references/packaging-nuitka.md) — Nuitka flags and packaging traps.
+- [references/installer-inno.md](references/installer-inno.md) — Inno Setup, UAC and error 740.
+- [references/i18n.md](references/i18n.md) — Qt translations.
+- [references/testing.md](references/testing.md) — pytest, offscreen mode and CI.
+- [references/release.md](references/release.md) — hashes, clean-VM checklist and winget.
+- [templates/](templates/) — the app, tests, installer and build script.
+- [scripts/scaffold.py](scripts/scaffold.py) — create a new app from the templates.
+
 ## The traps it encodes
 
 | Trap | What the skill does |
@@ -107,6 +125,48 @@ windows-desktop-app-builder/
 | Missing translations | `pyside6-lupdate` / `pyside6-lrelease` workflow |
 | SmartScreen | SHA-256 hashes, an honest warning and signing options |
 | "Works on my machine" | Clean-VM install, launch, uninstall test |
+
+## Nuitka vs PyInstaller
+
+| | Nuitka | PyInstaller |
+|---|---|---|
+| Output | Compiled C, native executable | Bundled Python interpreter |
+| Startup | Fast | Slower with `--onefile` |
+| Antivirus | Fewer false positives | More false positives |
+| Build time | Slower | Faster |
+| PySide6 | Official plugin | Hooks and hidden imports |
+
+Use Nuitka for a distributable Windows app. Use PyInstaller only if a dependency does not work with Nuitka or the user asks for it.
+
+## FAQ
+
+### What is a skill?
+
+A folder with a `SKILL.md` file and optional references, templates and scripts. A coding agent reads it when the task matches, so it follows a known workflow instead of improvising. It is not a plugin, a library or an executable.
+
+### Does it work with Claude Code, Codex, Cursor and OpenCode?
+
+Yes. The instructions are plain Markdown. Claude Code and OpenCode load `SKILL.md` from their skills folders. Cursor and Codex can read it as a rules file or from `AGENTS.md`. See [Install](#install).
+
+### Why Nuitka instead of PyInstaller?
+
+Nuitka compiles Python to C, starts faster and triggers fewer antivirus false positives. PyInstaller builds faster but bundles the interpreter. See [Nuitka vs PyInstaller](#nuitka-vs-pyinstaller).
+
+### How do I create a Windows installer for a PySide6 app?
+
+Build a standalone folder with Nuitka, then wrap it with Inno Setup. The template includes a working `installer.iss` with languages, shortcuts and the `shellexec` flag that avoids error 740. See [references/installer-inno.md](references/installer-inno.md).
+
+### How do I add translations to a PySide6 app?
+
+Mark strings with `self.tr()`, run `pyside6-lupdate`, translate the `.ts` files, compile them with `pyside6-lrelease`, and load the `.qm` file before creating windows. See [references/i18n.md](references/i18n.md).
+
+### Does it work on macOS or Linux?
+
+No. The skill targets Windows 10 and 11. Nuitka's Windows flags, Inno Setup, UAC and SmartScreen are Windows-specific. The Python and Qt code is portable; the packaging workflow is not.
+
+### Is it free?
+
+Yes. MIT license. Use it, fork it, ship it.
 
 ## Design principles
 
@@ -124,7 +184,11 @@ Issues and PRs are welcome. If your agent hits a trap that is not covered, open 
 
 MIT. See [LICENSE](LICENSE).
 
+If this saved you time, star the repo. It helps other developers find it.
+
 ## Español
+
+[Leer el README en español](README.es.md).
 
 Un skill para Claude Code, Codex, Cursor y OpenCode que enseña al agente a construir, testear, empaquetar y publicar apps de escritorio para Windows con Python y PySide6.
 
