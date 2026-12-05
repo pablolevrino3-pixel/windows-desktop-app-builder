@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Windows Desktop App Builder">
+  <rect width="1280" height="320" fill="#0b1220"/>
+  <rect width="1280" height="6" fill="#00c2a8"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 80 H1280 M0 160 H1280 M0 240 H1280"/>
+    <path d="M320 0 V320 M640 0 V320 M960 0 V320"/>
+  </g>
+  <g transform="translate(80, 96)">
+    <text font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" fill="#ffffff">Windows Desktop</text>
+    <text y="72" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="700" fill="#00c2a8">App Builder</text>
+    <text y="120" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#94a3b8">A skill for Claude Code, Codex, Cursor and OpenCode</text>
+  </g>
+  <g transform="translate(1030, 110)" fill="#00c2a8">
+    <rect width="56" height="56" rx="6"/>
+    <rect x="64" width="56" height="56" rx="6"/>
+    <rect y="64" width="56" height="56" rx="6"/>
+    <rect x="64" y="64" width="56" height="56" rx="6"/>
+  </g>
+</svg>
