@@ -105,7 +105,7 @@ windows-desktop-app-builder/
 | Error 740 | `shellexec` in Inno Setup's `[Run]`; never `runascurrentuser` for an admin app |
 | Settings in the registry | JSON in `%APPDATA%` instead of `QSettings` |
 | Missing translations | `pyside6-lupdate` / `pyside6-lrelease` workflow |
-| SmartScreen | SHA-256 hashes and a warning in the README |
+| SmartScreen | SHA-256 hashes, an honest warning and signing options |
 | "Works on my machine" | Clean-VM install, launch, uninstall test |
 
 ## Design principles
