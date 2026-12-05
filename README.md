@@ -9,11 +9,13 @@
 ![Agent Skills](https://img.shields.io/badge/Agent-Skills-8b5cf6.svg)
 [![Smoke](https://github.com/pablolevrino3-pixel/windows-desktop-app-builder/actions/workflows/smoke.yml/badge.svg)](https://github.com/pablolevrino3-pixel/windows-desktop-app-builder/actions/workflows/smoke.yml)
 
-![Windows Desktop App Builder](assets/banner.svg)
+![Banner: Windows Desktop App Builder, a skill for Claude Code, Codex, Cursor and OpenCode](assets/banner.svg)
 
 Coding agents can write a PySide6 window in minutes. Then they freeze when it is time to produce a `.exe`, an installer, translations and a release.
 
 This skill encodes the last mile: Nuitka flags, Inno Setup traps, UAC and error 740, Qt translations, clean-VM testing, SHA-256 hashes and a release checklist.
+
+![Bulk Renamer, an example desktop app built from the templates](assets/screenshot.png)
 
 ## What it does
 
@@ -28,6 +30,14 @@ This skill encodes the last mile: Nuitka flags, Inno Setup traps, UAC and error 
 ## Who it's for
 
 Python developers using Claude Code, Codex, Cursor or OpenCode who need to ship a Windows app, not just prototype one. You already know Python and Qt; this skill covers the last mile: tests, packaging, installer, translations and release.
+
+## Requirements
+
+- Windows 10 or 11, 64-bit.
+- Python 3.11 or newer.
+- [Nuitka](https://nuitka.net/) and [Inno Setup 6](https://jrsoftware.org/isinfo.php) for the packaging steps.
+- Claude Code, Codex, Cursor or OpenCode to read the skill.
+- No code-signing certificate is required to build, but unsigned installers trigger SmartScreen.
 
 ## Install
 

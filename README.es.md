@@ -9,11 +9,13 @@
 ![Agent Skills](https://img.shields.io/badge/Agent-Skills-8b5cf6.svg)
 [![Smoke](https://github.com/pablolevrino3-pixel/windows-desktop-app-builder/actions/workflows/smoke.yml/badge.svg)](https://github.com/pablolevrino3-pixel/windows-desktop-app-builder/actions/workflows/smoke.yml)
 
-![Windows Desktop App Builder](assets/banner.svg)
+![Banner: Windows Desktop App Builder, un skill para Claude Code, Codex, Cursor y OpenCode](assets/banner.svg)
 
 Los agentes de código escriben una ventana en PySide6 en minutos. Luego se bloquean cuando toca producir un `.exe`, un instalador, traducciones y una release.
 
 Este skill codifica la última milla: flags de Nuitka, trampas de Inno Setup, UAC y el error 740, traducciones de Qt, pruebas en una máquina limpia, hashes SHA-256 y una lista de comprobación para publicar.
+
+![Bulk Renamer, una app de ejemplo creada con las plantillas](assets/screenshot.png)
 
 ## Qué hace
 
@@ -28,6 +30,14 @@ Este skill codifica la última milla: flags de Nuitka, trampas de Inno Setup, UA
 ## Para quién es
 
 Desarrolladores de Python que usan Claude Code, Codex, Cursor u OpenCode y necesitan publicar una app de Windows, no solo prototiparla. Ya sabes Python y Qt; este skill cubre la última milla: tests, empaquetado, instalador, traducciones y release.
+
+## Requisitos
+
+- Windows 10 u 11, 64 bits.
+- Python 3.11 o superior.
+- [Nuitka](https://nuitka.net/) e [Inno Setup 6](https://jrsoftware.org/isinfo.php) para los pasos de empaquetado.
+- Claude Code, Codex, Cursor u OpenCode para leer el skill.
+- No hace falta un certificado de firma para compilar, pero los instaladores sin firmar activan SmartScreen.
 
 ## Instalar
 
