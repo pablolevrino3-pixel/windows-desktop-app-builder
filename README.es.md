@@ -1,6 +1,6 @@
 # Windows Desktop App Builder
 
-> Un skill para Claude Code, Codex, Cursor y OpenCode que enseña a tu agente a construir, testear, empaquetar y publicar apps de escritorio para Windows con Python.
+> Un skill para Claude Code, Codex, Cursor y OpenCode que enseña a tu agente a construir, testear, empaquetar y publicar apps de escritorio para Windows con Python y PySide6.
 
 [Read in English](README.md)
 
@@ -123,6 +123,14 @@ windows-desktop-app-builder/
 - [references/release.md](references/release.md) — hashes, lista de comprobación en máquina limpia y winget.
 - [templates/](templates/) — la app, los tests, el instalador y el script de build.
 - [scripts/scaffold.py](scripts/scaffold.py) — crea una app nueva desde las plantillas.
+
+Documentación externa:
+
+- [Documentación de skills de Claude Code](https://code.claude.com/docs/en/skills)
+- [Documentación de skills de OpenCode](https://opencode.ai/docs/skills/)
+- [Documentación de PySide6](https://doc.qt.io/qtforpython-6/)
+- [Documentación de Nuitka](https://nuitka.net/user-documentation/)
+- [Documentación de Inno Setup](https://jrsoftware.org/inno-setup/documentation/)
 
 ## Las trampas que codifica
 
