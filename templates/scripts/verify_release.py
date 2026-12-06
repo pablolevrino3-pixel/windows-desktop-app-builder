@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from core.version import APP_EXE, APP_NAME, APP_VERSION
+from core.version import APP_EXE, APP_NAME, APP_VERSION  # noqa: E402
 
 
 def sha256(path: Path) -> str:
