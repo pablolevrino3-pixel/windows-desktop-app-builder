@@ -53,7 +53,7 @@ def test_custom_executable_and_version_are_wired_through_build(tmp_path: Path) -
     installer = (app / "installer" / "installer.iss").read_text(encoding="utf-8")
     assert "#ifndef AppVersion" in installer
     assert "#ifndef AppExeName" in installer
-    assert 'Source: "..\dist\{#AppExeName}"' in installer
+    assert r'Source: "..\dist\{#AppExeName}"' in installer
 
     readme = (app / "README.md").read_text(encoding="utf-8")
     assert "DemoRunner.exe" in readme
