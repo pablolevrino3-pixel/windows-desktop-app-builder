@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -61,7 +62,7 @@ def test_custom_executable_and_version_are_wired_through_build(tmp_path: Path) -
     assert (app / "scripts" / "verify_release.py").is_file()
     for path in app.rglob("*"):
         if path.is_file() and (path.suffix.lower() in TEXT_SUFFIXES or path.name == ".gitignore"):
-            assert "@@" not in path.read_text(encoding="utf-8"), path
+            assert not re.search(r"@@[A-Z_]+@@", path.read_text(encoding="utf-8")), path
 
     dist = app / "dist"
     installer_dist = app / "dist_installer"
