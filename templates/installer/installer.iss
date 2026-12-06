@@ -64,4 +64,4 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(
 ; No borramos {app} ciegamente: solo si queda vacía tras la desinstalación.
 Type: dirifempty; Name: "{app}"
 ; Borramos configuraciones de usuario solo si el usuario marca el checkbox.
-Type: filesandordirs; Name: "{appdata}\{#AppName}"; Tasks: removesettings
+Type: filesandordirs; Name: "{userappdata}\{#AppName}"; Tasks: removesettings
