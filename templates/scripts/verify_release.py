@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from pathlib import Path
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from core.version import APP_EXE, APP_NAME, APP_VERSION  # noqa: E402
+from core.version import APP_EXE, APP_NAME, APP_VERSION
 
 
 def sha256(path: Path) -> str:
