@@ -1,6 +1,6 @@
 param(
     [string]$Python = "py",
-    [string]$PythonVersion = "-3.11",
+    [string]$PythonVersion = "",
     [switch]$OneFile = $true,
     [switch]$Sign
 )
