@@ -2,10 +2,14 @@
 ; The @@...@@ placeholders are replaced by scripts/scaffold.py.
 
 #define AppName "@@APP_NAME@@"
-#define AppVersion "@@APP_VERSION@@"
 #define AppPublisher "@@APP_PUBLISHER@@"
 #define AppURL "@@APP_URL@@"
-#define AppExeName "@@APP_EXE@@"
+#ifndef AppVersion
+#error AppVersion must be passed by build.ps1 from core/version.py
+#endif
+#ifndef AppExeName
+#error AppExeName must be passed by build.ps1 from core/version.py
+#endif
 
 [Setup]
 AppId={{@@APP_ID@@}

@@ -5,7 +5,7 @@
 ## Download
 
 - **Installer:** `@@APP_NAME@@-Setup-@@APP_VERSION@@.exe`
-- **Portable:** `@@APP_NAME@@.exe`
+- **Portable:** `@@APP_EXE@@`
 
 The installer is not code-signed yet, so SmartScreen may warn. You can verify the
 download with the SHA-256 published in the release notes:
@@ -36,7 +36,7 @@ py -3.13 app.py
 The build runs the tests, packages with Nuitka and creates the installer with
 Inno Setup. Output:
 
-- `dist\@@APP_NAME@@.exe`
+- `dist\@@APP_EXE@@`
 - `dist_installer\@@APP_NAME@@-Setup-@@APP_VERSION@@.exe`
 
 ## License
