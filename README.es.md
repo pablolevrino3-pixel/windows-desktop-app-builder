@@ -15,6 +15,8 @@ Los agentes de código escriben una ventana en PySide6 en minutos. Luego se bloq
 
 Este skill codifica la última milla: flags de Nuitka, trampas de Inno Setup, UAC y el error 740, traducciones de Qt, pruebas en una máquina limpia, hashes SHA-256 y una lista de comprobación para publicar.
 
+![Demo breve del flujo de generación, pruebas, empaquetado y publicación](assets/demo.gif)
+
 ![Bulk Renamer, una app de ejemplo creada con las plantillas](assets/screenshot.png)
 
 ## Qué hace
@@ -40,6 +42,16 @@ Desarrolladores de Python que usan Claude Code, Codex, Cursor u OpenCode y neces
 - No hace falta un certificado de firma para compilar, pero los instaladores sin firmar activan SmartScreen.
 
 ## Instalar
+
+### Recomendado: usa la CLI de Agent Skills
+
+```bash
+npx skills add pablolevrino3-pixel/windows-desktop-app-builder --skill windows-desktop-app-builder
+```
+
+La CLI instala el skill para Claude Code, Codex, Cursor, OpenCode y otros agentes compatibles. Elige el agente y el alcance de instalación cuando te lo pida.
+
+### Instalación manual
 
 ### Claude Code
 
