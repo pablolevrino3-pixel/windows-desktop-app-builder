@@ -4,7 +4,7 @@ import argparse
 import re
 import shutil
 import uuid
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 PLACEHOLDER = re.compile(r"@@([A-Z_]+)@@")
 TEXT_SUFFIXES = {".py", ".toml", ".iss", ".ps1", ".yml", ".yaml", ".md", ".txt", ".json"}
@@ -37,6 +37,9 @@ def main() -> int:
     parser.add_argument("--url", default="https://example.com", help="Project URL")
     parser.add_argument("--exe", default=None, help="Executable name (default: <name>.exe)")
     args = parser.parse_args()
+    exe_name = args.exe or f"{args.name}.exe"
+    if PureWindowsPath(exe_name).name != exe_name or not exe_name.casefold().endswith(".exe"):
+        parser.error("--exe must be a file name ending in .exe")
 
     target = Path(args.target).resolve()
     if target.exists() and not target.is_dir():
@@ -56,7 +59,7 @@ def main() -> int:
         "APP_VERSION": args.version,
         "APP_PUBLISHER": args.publisher,
         "APP_URL": args.url,
-        "APP_EXE": args.exe or f"{args.name}.exe",
+        "APP_EXE": exe_name,
         "APP_ID": str(uuid.uuid4()).upper(),
     }
 

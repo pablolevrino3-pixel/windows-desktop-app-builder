@@ -108,7 +108,7 @@ def test_remover_refuses_outside_root(tmp_path):
 
 ## CI
 
-See `templates/.github/workflows/tests.yml`. It runs on `windows-latest`, installs the project and runs `pytest` with `QT_QPA_PLATFORM=offscreen`.
+The repository smoke workflow scaffolds a demo app with a custom executable name, installs its project metadata, runs its tests offscreen, builds the portable executable and installer, then verifies their SHA-256 hashes. Generated apps use `templates/.github/workflows/tests.yml` to run their own tests on `windows-latest`.
 
 Add a matrix only if you support multiple Python versions. For a desktop app, one Windows version is enough for the first release.
 

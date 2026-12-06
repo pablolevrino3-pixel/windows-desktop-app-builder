@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "@@APP_SLUG@@"
-version = "@@APP_VERSION@@"
+dynamic = ["version"]
 description = "@@APP_NAME@@"
 requires-python = ">=3.11"
 dependencies = [
@@ -20,6 +20,9 @@ dev = [
 
 [tool.setuptools]
 packages = ["core", "ui"]
+
+[tool.setuptools.dynamic]
+version = {attr = "core.version.APP_VERSION"}
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

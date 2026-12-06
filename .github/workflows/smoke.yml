@@ -16,10 +16,23 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install PySide6 pytest
+      - name: Test the scaffold generator
+        run: python -m pytest -q tests
       - name: Scaffold a demo app
-        run: python scripts/scaffold.py demo-app --name DemoApp --version 0.1.0 --publisher "CI" --url "https://example.com"
+        run: python scripts/scaffold.py demo-app --name "Demo App" --exe DemoRunner.exe --version 0.1.0 --publisher "CI" --url "https://example.com"
+      - name: Install demo app and build dependencies
+        working-directory: demo-app
+        run: python -m pip install -e ".[dev]" nuitka ordered-set zstandard
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
       - name: Run the demo tests
         working-directory: demo-app
         env:
           QT_QPA_PLATFORM: offscreen
         run: python -m pytest -q
+      - name: Build the app and installer
+        working-directory: demo-app
+        run: .\build.ps1
+      - name: Verify release artifacts
+        working-directory: demo-app
+        run: python scripts/verify_release.py

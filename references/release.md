@@ -3,8 +3,7 @@
 ## Before the build
 
 - [ ] Bump `APP_VERSION` in `core/version.py`.
-- [ ] Update `version` in `pyproject.toml`.
-- [ ] Update `AppVersion` in `installer/installer.iss` (or let the scaffold script do it).
+- [ ] Bump `APP_VERSION` only in `core/version.py`; `pyproject.toml` and the installer read it during build.
 - [ ] Write the changelog: added, changed, fixed, removed.
 - [ ] Run `pytest` and `ruff check .`.
 - [ ] Test the app manually: open, use the main feature, close, check Task Manager.
@@ -27,7 +26,7 @@ dist_installer\MyApp-Setup-0.1.0.exe
 ## Hashes
 
 ```powershell
-py -3.13 scripts\verify_release.py --name MyApp --version 0.1.0
+py -3.13 scripts\verify_release.py
 ```
 
 Or manually:

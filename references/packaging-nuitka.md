@@ -73,7 +73,7 @@ Paths on the left are relative to the project; paths on the right are relative t
 | Debugging | Harder | Easier |
 | Installer | Simple `[Files]` line | `recursesubdirs` |
 
-Recommendation: build `--standalone` for the installer and `--onefile` for the portable download. Test both.
+The template defaults to a single `--onefile` executable and uses it for both the portable download and the installer. This keeps the starter build simple. A one-file app extracts to a temporary folder at startup, so choose a standalone build for the installer when startup speed matters; the current `build.ps1` does not produce both variants automatically.
 
 ## Common errors
 
