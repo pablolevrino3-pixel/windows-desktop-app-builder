@@ -1,7 +1,9 @@
 ; Inno Setup 6 script. Build with ISCC.exe.
 ; The @@...@@ placeholders are replaced by scripts/scaffold.py.
 
-#define AppName "@@APP_NAME@@"
+#ifndef AppName
+#error AppName must be passed by build.ps1 from core/version.py
+#endif
 #define AppPublisher "@@APP_PUBLISHER@@"
 #define AppURL "@@APP_URL@@"
 #ifndef AppVersion
@@ -41,6 +43,7 @@ Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "removesettings"; Description: "Eliminar mis configuraciones y datos de usuario"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
 ; Portable one-file build:
@@ -58,4 +61,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: deskto
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent shellexec
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{app}"
+; No borramos {app} ciegamente: solo si queda vacía tras la desinstalación.
+Type: dirifempty; Name: "{app}"
+; Borramos configuraciones de usuario solo si el usuario marca el checkbox.
+Type: filesandordirs; Name: "{userappdata}\{#AppName}"; Tasks: removesettings

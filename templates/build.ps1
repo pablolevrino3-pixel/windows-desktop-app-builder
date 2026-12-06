@@ -1,6 +1,8 @@
 param(
-    [string]$Python = "py",
-    [string]$PythonVersion = "-3.13"
+    [string]$Python = "python",
+    [string]$PythonVersion = "",
+    [switch]$OneFile = $true,
+    [switch]$Sign
 )
 
 $ErrorActionPreference = "Stop"
@@ -22,6 +24,16 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($AppVersion)) {
 }
 $AppVersion = "$AppVersion".Trim()
 
+$AppName = (& $Python @pyArgs -c "from core.version import APP_NAME; print(APP_NAME)")
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($AppName)) {
+    throw "Could not read APP_NAME from core/version.py"
+}
+$AppName = "$AppName".Trim()
+
+$Publisher = (& $Python @pyArgs -c "from core.version import APP_PUBLISHER; print(APP_PUBLISHER)")
+if ($LASTEXITCODE -ne 0) { $Publisher = "Your Name" }
+$Publisher = "$Publisher".Trim()
+
 Write-Host "== Tests =="
 & $Python @pyArgs -m pytest -q
 if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
@@ -30,19 +42,40 @@ Write-Host "== Nuitka =="
 $nuitkaArgs = @(
     "-m", "nuitka",
     "--standalone",
-    "--onefile",
     "--enable-plugin=pyside6",
     "--windows-console-mode=disable",
     "--assume-yes-for-downloads",
     "--output-dir=dist",
-    "--output-filename=$ExecutableName"
+    "--output-filename=$ExecutableName",
+    "--company-name=$Publisher",
+    "--product-name=$AppName",
+    "--file-version=$AppVersion",
+    "--product-version=$AppVersion",
+    "--file-description=$AppName for Windows"
 )
+
+if ($OneFile) {
+    $nuitkaArgs += "--onefile"
+}
+
 if (Test-Path "assets\icon.ico") {
     $nuitkaArgs += "--windows-icon-from-ico=assets\icon.ico"
 }
+if (Test-Path "assets") {
+    $nuitkaArgs += "--include-data-dir=assets=assets"
+}
+if (Test-Path "i18n") {
+    $nuitkaArgs += "--include-data-dir=i18n=i18n"
+}
+
 $nuitkaArgs += "app.py"
 & $Python @pyArgs @nuitkaArgs
 if ($LASTEXITCODE -ne 0) { throw "Nuitka failed" }
+
+if ($Sign) {
+    Write-Host "== Signing =="
+    Write-Host "No signing tool configured. Add your code-signing command here before publishing."
+}
 
 Write-Host "== Inno Setup =="
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -50,7 +83,7 @@ if (-not (Test-Path $iscc)) {
     $iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
 }
 if (-not (Test-Path $iscc)) { throw "ISCC.exe not found. Install Inno Setup 6." }
-& $iscc "/DAppVersion=$AppVersion" "/DAppExeName=$ExecutableName" "installer\installer.iss"
+& $iscc "/DAppVersion=$AppVersion" "/DAppExeName=$ExecutableName" "/DAppName=$AppName" "installer\installer.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
 Write-Host "== Done =="
