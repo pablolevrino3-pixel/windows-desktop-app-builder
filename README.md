@@ -15,6 +15,8 @@ Coding agents can write a PySide6 window in minutes. Then they freeze when it is
 
 This skill encodes the last mile: Nuitka flags, Inno Setup traps, UAC and error 740, Qt translations, clean-VM testing, SHA-256 hashes and a release checklist.
 
+![Short demo of scaffolding, testing, packaging, and release guidance](assets/demo.gif)
+
 ![Bulk Renamer, an example desktop app built from the templates](assets/screenshot.png)
 
 ## What it does
@@ -40,6 +42,16 @@ Python developers using Claude Code, Codex, Cursor or OpenCode who need to ship 
 - No code-signing certificate is required to build, but unsigned installers trigger SmartScreen.
 
 ## Install
+
+### Recommended: use the Agent Skills CLI
+
+```bash
+npx skills add pablolevrino3-pixel/windows-desktop-app-builder --skill windows-desktop-app-builder
+```
+
+The CLI installs the skill for Claude Code, Codex, Cursor, OpenCode, and other supported agents. Choose the agent and install scope when prompted.
+
+### Manual installation
 
 ### Claude Code
 
