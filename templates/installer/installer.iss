@@ -12,6 +12,9 @@
 #ifndef AppExeName
 #error AppExeName must be passed by build.ps1 from core/version.py
 #endif
+#ifndef PrivilegesRequired
+#error PrivilegesRequired must be passed by build.ps1 (admin or lowest)
+#endif
 
 [Setup]
 AppId={{@@APP_ID@@}
@@ -29,7 +32,7 @@ OutputBaseFilename={#AppName}-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=admin
+PrivilegesRequired={#PrivilegesRequired}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#AppExeName}

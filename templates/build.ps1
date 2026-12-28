@@ -2,6 +2,7 @@ param(
     [string]$Python = "python",
     [string]$PythonVersion = "",
     [switch]$OneFile = $true,
+    [switch]$PerUser = $false,
     [switch]$Sign
 )
 
@@ -58,6 +59,12 @@ if ($OneFile) {
     $nuitkaArgs += "--onefile"
 }
 
+if ($PerUser) {
+    $PrivilegeLevel = "lowest"
+} else {
+    $PrivilegeLevel = "admin"
+}
+
 if (Test-Path "assets\icon.ico") {
     $nuitkaArgs += "--windows-icon-from-ico=assets\icon.ico"
 }
@@ -83,7 +90,7 @@ if (-not (Test-Path $iscc)) {
     $iscc = "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
 }
 if (-not (Test-Path $iscc)) { throw "ISCC.exe not found. Install Inno Setup 6." }
-& $iscc "/DAppVersion=$AppVersion" "/DAppExeName=$ExecutableName" "/DAppName=$AppName" "installer\installer.iss"
+& $iscc "/DAppVersion=$AppVersion" "/DAppExeName=$ExecutableName" "/DAppName=$AppName" "/DPrivilegesRequired=$PrivilegeLevel" "installer\installer.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
 Write-Host "== Done =="

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import sys
 from pathlib import Path
 
 
@@ -17,12 +18,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Check release files and print their SHA-256.")
     parser.add_argument("--dist", default="dist", help="Folder with the portable exe")
     parser.add_argument("--installer", default="dist_installer", help="Folder with the installer")
-    parser.add_argument("--name", required=True, help="App name, e.g. MyApp")
-    parser.add_argument("--version", required=True, help="Version, e.g. 0.1.0")
+    parser.add_argument("--exe", help="Portable executable filename (default: APP_EXE from core/version.py)")
+    parser.add_argument("--name", help="Display name used in installer filename (default: APP_NAME from core/version.py)")
+    parser.add_argument("--version", help="Release version (default: APP_VERSION from core/version.py)")
     args = parser.parse_args()
 
-    portable = Path(args.dist) / f"{args.name}.exe"
-    installer = Path(args.installer) / f"{args.name}-Setup-{args.version}.exe"
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from core.version import APP_EXE, APP_NAME, APP_VERSION
+
+    exe_name = args.exe or APP_EXE
+    app_name = args.name or APP_NAME
+    app_version = args.version or APP_VERSION
+
+    portable = Path(args.dist) / exe_name
+    installer = Path(args.installer) / f"{app_name}-Setup-{app_version}.exe"
     missing = [str(path) for path in (portable, installer) if not path.exists()]
     if missing:
         print("Missing files:")
