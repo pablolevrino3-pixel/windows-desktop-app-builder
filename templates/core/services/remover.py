@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
+
+from core.version import APP_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -13,11 +16,18 @@ class FileRemover:
         raise NotImplementedError
 
 
+def default_log_path() -> Path:
+    base = os.environ.get("LOCALAPPDATA")
+    if not base:
+        base = str(Path.home() / "AppData" / "Local")
+    return Path(base) / APP_NAME / "logs" / "remove.log"
+
+
 class RealFileRemover(FileRemover):
     """Removes files for real and writes a log line for every destructive action."""
 
     def __init__(self, log_path: Path | None = None) -> None:
-        self.log_path = log_path or Path.home() / ".myapp_remove.log"
+        self.log_path = log_path or default_log_path()
         handler = logging.FileHandler(self.log_path, encoding="utf-8")
         handler.setFormatter(
             logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
